@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
@@ -16,16 +16,33 @@
 		<header>
 			<div class="container">
 				<div class="header-content">
-					OPSEC Guide
+					<a class="site-title" href="#top"
+						>OPSEC <span>Guide</span></a
+					>
+					<button
+						class="contents-trigger"
+						type="button"
+						aria-controls="sectionMenu"
+						aria-expanded="false"
+					>
+						Contents
+					</button>
 					<div class="theme-switch">
-						<input type="checkbox" id="themeToggle" />
+						<input
+							type="checkbox"
+							id="themeToggle"
+							aria-label="Toggle dark mode"
+						/>
 						<label for="themeToggle"></label>
 					</div>
 				</div>
 			</div>
+			<div class="reading-progress" aria-hidden="true">
+				<span id="readingProgress"></span>
+			</div>
 		</header>
 
-		<main class="container">
+		<main class="container reading-layout" id="top">
 			<div class="content-section">
 				<div class="prose" id="content">
 					<noscript>
@@ -43,8 +60,28 @@
 					<!-- Content -->
 				</div>
 			</div>
+			<aside class="section-nav" aria-label="Guide sections">
+				<details id="sectionMenu" open>
+					<summary>Contents</summary>
+					<label class="nav-search-label" for="sectionSearch"
+						>Find a section</label
+					>
+					<input
+						class="nav-search"
+						id="sectionSearch"
+						type="search"
+						placeholder="Find a section…"
+						autocomplete="off"
+					/>
+					<nav id="sectionNav" aria-label="Sections"></nav>
+					<p class="nav-empty" id="sectionEmpty" hidden>
+						No matching sections.
+					</p>
+				</details>
+			</aside>
 		</main>
 
+		<script src="section-search.js"></script>
 		<script src="main.js"></script>
 	</body>
 </html>
