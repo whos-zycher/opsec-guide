@@ -1,4 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
+	const isStaticPage = document.body.dataset.static === "1";
+
 	class ThemeManager {
 		constructor(toggleSelector) {
 			this.toggleElement = document.querySelector(toggleSelector);
@@ -57,13 +59,70 @@ document.addEventListener("DOMContentLoaded", () => {
 		}
 		static restore() {
 			const pos = localStorage.getItem("scrollPosition");
-			if (pos) window.scrollTo(0, parseInt(pos, 10));
+			if (pos)
+				window.scrollTo({
+					top: parseInt(pos, 10),
+					behavior: "instant",
+				});
 		}
 	}
+
+	const XMR_FINDER = /(?<![0-9A-Za-z])[48][0-9A-Za-z]{94,105}(?![0-9A-Za-z])/;
+
+	function markCopyable() {
+		const content = document.getElementById("content");
+		if (!content) return;
+		const walker = document.createTreeWalker(
+			content,
+			NodeFilter.SHOW_TEXT,
+			{
+				acceptNode: (n) =>
+					n.parentElement.closest(".copyable, a, script, style")
+						? NodeFilter.FILTER_REJECT
+						: NodeFilter.FILTER_ACCEPT,
+			},
+		);
+		const textNodes = [];
+		while (walker.nextNode()) textNodes.push(walker.currentNode);
+		textNodes.forEach((start) => {
+			let node = start;
+			let m;
+			while ((m = node.nodeValue.match(XMR_FINDER))) {
+				const span = document.createElement("span");
+				span.className = "copyable";
+				span.title = "Click to copy";
+				span.textContent = m[0];
+				const after = node.splitText(m.index);
+				after.nodeValue = after.nodeValue.slice(m[0].length);
+				node.parentNode.insertBefore(span, after);
+				node = after;
+			}
+		});
+	}
+
+	document.getElementById("content").addEventListener("click", async (e) => {
+		const el = e.target.closest(".copyable");
+		if (!el) return;
+		const text = el.textContent.replace(/\s+/g, "");
+		try {
+			await navigator.clipboard.writeText(text);
+		} catch (_) {
+			const range = document.createRange();
+			range.selectNodeContents(el);
+			const sel = window.getSelection();
+			sel.removeAllRanges();
+			sel.addRange(range);
+			document.execCommand("copy");
+			sel.removeAllRanges();
+		}
+		el.classList.add("copied");
+		setTimeout(() => el.classList.remove("copied"), 1500);
+	});
 
 	let sectionScrollHandler;
 
 	function updateSectionNav() {
+		markCopyable();
 		const nav = document.getElementById("sectionNav");
 		const headings = [
 			...document.querySelectorAll("#content h1, #content h2"),
@@ -157,7 +216,7 @@ document.addEventListener("DOMContentLoaded", () => {
 				id = decodeURIComponent(id);
 			} catch (_) {}
 			const target = id && document.getElementById(id);
-			if (target) target.scrollIntoView();
+			if (target) target.scrollIntoView({ behavior: "instant" });
 			else if (!id) ScrollManager.restore();
 		}
 
@@ -230,7 +289,12 @@ document.addEventListener("DOMContentLoaded", () => {
 			const container = document.getElementById("changelogContainer");
 			if (!container) return;
 			try {
-				const res = await fetch("changelog.md");
+				const res = await fetch(
+					new URL(
+						"changelog.md",
+						document.querySelector('script[src$="main.js"]').src,
+					),
+				);
 				if (!res.ok) throw new Error(`HTTP error: ${res.status}`);
 				const markdown = await res.text();
 				container.innerHTML = marked.parse(markdown);
@@ -242,35 +306,35 @@ document.addEventListener("DOMContentLoaded", () => {
 		}
 	}
 
+	const CONTENT_WIDTHS = {
+		narrow: "36rem",
+		medium: "44rem",
+		wide: "65rem",
+		full: "100%",
+	};
+	const LINE_HEIGHTS = {
+		tight: 1.3,
+		normal: 1.7,
+		relaxed: 1.8,
+		loose: 2.0,
+	};
+
 	class AccessibilityManager {
 		static load() {
 			const lineHeight = localStorage.getItem("lineHeight");
 			if (lineHeight) {
 				document.getElementById("lineHeightSelector").value =
 					lineHeight;
-				const lh =
-					lineHeight === "tight"
-						? 1.3
-						: lineHeight === "relaxed"
-							? 1.8
-							: lineHeight === "loose"
-								? 2.0
-								: 1.7;
-				document.body.style.lineHeight = lh;
+				document.body.style.lineHeight =
+					LINE_HEIGHTS[lineHeight] ?? LINE_HEIGHTS.normal;
 			}
 			const contentWidth = localStorage.getItem("contentWidth");
 			if (contentWidth) {
 				document.getElementById("contentWidth").value = contentWidth;
-				const maxWidth =
-					contentWidth === "narrow"
-						? "36rem"
-						: contentWidth === "wide"
-							? "65rem"
-							: contentWidth === "full"
-								? "100%"
-								: "44rem";
 				const prose = document.querySelector(".prose");
-				if (prose) prose.style.maxWidth = maxWidth;
+				if (prose)
+					prose.style.maxWidth =
+						CONTENT_WIDTHS[contentWidth] ?? CONTENT_WIDTHS.medium;
 			}
 			const contrast = localStorage.getItem("highContrast");
 			if (contrast) {
@@ -473,31 +537,18 @@ document.addEventListener("DOMContentLoaded", () => {
 				?.addEventListener("change", (e) => {
 					const val = e.target.value;
 					localStorage.setItem("lineHeight", val);
-					const lh =
-						val === "tight"
-							? 1.3
-							: val === "relaxed"
-								? 1.8
-								: val === "loose"
-									? 2.0
-									: 1.7;
-					document.body.style.lineHeight = lh;
+					document.body.style.lineHeight =
+						LINE_HEIGHTS[val] ?? LINE_HEIGHTS.normal;
 				});
 			document
 				.getElementById("contentWidth")
 				?.addEventListener("change", (e) => {
 					const val = e.target.value;
 					localStorage.setItem("contentWidth", val);
-					const maxWidth =
-						val === "narrow"
-							? "40rem"
-							: val === "wide"
-								? "65rem"
-								: val === "full"
-									? "100%"
-									: "50rem";
 					const prose = document.querySelector(".prose");
-					if (prose) prose.style.maxWidth = maxWidth;
+					if (prose)
+						prose.style.maxWidth =
+							CONTENT_WIDTHS[val] ?? CONTENT_WIDTHS.medium;
 				});
 			document
 				.getElementById("highContrastMode")
@@ -562,19 +613,11 @@ document.addEventListener("DOMContentLoaded", () => {
 		}
 
 		disableScroll() {
-			this.savedScroll = window.pageYOffset;
-			document.body.style.overflow = "hidden";
-			document.body.style.position = "fixed";
-			document.body.style.top = `-${this.savedScroll}px`;
-			document.body.style.width = "100%";
+			document.documentElement.style.overflow = "hidden";
 		}
 
 		enableScroll() {
-			document.body.style.overflow = "";
-			document.body.style.position = "";
-			document.body.style.top = "";
-			document.body.style.width = "";
-			window.scrollTo(0, this.savedScroll);
+			document.documentElement.style.overflow = "";
 		}
 	}
 
@@ -649,7 +692,9 @@ document.addEventListener("DOMContentLoaded", () => {
 	const themeManager = new ThemeManager("#themeToggle");
 	FontLoader.load();
 	new ModalManager();
-	if (typeof marked === "undefined") {
+	if (isStaticPage) {
+		updateSectionNav();
+	} else if (typeof marked === "undefined") {
 		document.getElementById("content").textContent =
 			"The guide could not load. Check your connection and refresh the page.";
 	} else {
@@ -658,6 +703,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	MobileEnhancer.init();
 
 	window.addEventListener("scroll", () => {
+		if (isStaticPage) return;
 		clearTimeout(window.scrollTimer);
 		window.scrollTimer = setTimeout(ScrollManager.save, 100);
 	});

@@ -3,16 +3,67 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<script>
+			try {
+				var t =
+					localStorage.getItem("theme") ||
+					(matchMedia("(prefers-color-scheme: dark)").matches
+						? "dark"
+						: "light");
+				document.documentElement.setAttribute("data-theme", t);
+			} catch (e) {}
+		</script>
+
+		<title>{{TITLE}}</title>
+		<meta name="description" content="{{DESC}}" />
+		<meta name="author" content="Zycher" />
+		<meta
+			name="robots"
+			content="index, follow, max-snippet:-1, max-image-preview:large"
+		/>
+		<meta name="referrer" content="no-referrer" />
+		<meta name="theme-color" content="#15171c" />
+		<link rel="canonical" href="{{URL}}" />
+		<link
+			rel="icon"
+			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315171c'/%3E%3Crect x='6' y='8' width='20' height='4' rx='1' fill='%23eef0f3'/%3E%3Crect x='6' y='14' width='14' height='4' rx='1' fill='%238db8f5'/%3E%3Crect x='6' y='20' width='17' height='4' rx='1' fill='%238d939e'/%3E%3C/svg%3E"
+		/>
+
+		<meta property="og:type" content="{{OG_TYPE}}" />
+		<meta property="og:site_name" content="OPSEC Guide" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:url" content="{{URL}}" />
+		<meta property="og:title" content="{{OG_TITLE}}" />
+		<meta property="og:description" content="{{OG_DESC}}" />
+		<meta property="og:image" content="{{SITE}}og-image.png" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta
+			property="og:image:alt"
+			content="OPSEC Guide: anonymity, privacy and security. No bullshit."
+		/>
+		<meta property="article:author" content="Zycher" />
+		<meta property="article:modified_time" content="{{MODIFIED}}" />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="{{OG_TITLE}}" />
+		<meta name="twitter:description" content="{{OG_DESC}}" />
+		<meta name="twitter:image" content="{{SITE}}og-image.png" />
+		<meta
+			name="twitter:image:alt"
+			content="OPSEC Guide: anonymity, privacy and security. No bullshit."
+		/>
+
+		<script type="application/ld+json">
+			{{JSONLD}}
+		</script>
+
+		<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/5.0.0/marked.min.js"></script>
 		<link rel="stylesheet" href="styles.css" />
-		<title>OPSEC Guide</title>
-		<meta
-			name="description"
-			content="Decent OPSEC guide - anonymity, security, and privacy without bullshit."
-		/>
-		<meta name="author" content="Zycher" />
 	</head>
-	<body>
+	<body data-static="{{STATIC}}">
 		<header>
 			<div class="container">
 				<div class="header-content">
@@ -45,19 +96,8 @@
 		<main class="container reading-layout" id="top">
 			<div class="content-section">
 				<div class="prose" id="content">
-					<noscript>
-						<meta
-							http-equiv="refresh"
-							content="3; url=https://raw.githubusercontent.com/whos-zycher/opsec-guide/refs/heads/main/guide.md"
-						/>
-						<div class="no-js-alert">
-							<p>
-								JS disabled. You're being redirected to raw
-								guide on github
-							</p>
-						</div>
-					</noscript>
-					<!-- Content -->
+					<!-- content:start -->
+					<!-- content:end -->
 				</div>
 			</div>
 			<aside class="section-nav" aria-label="Guide sections">

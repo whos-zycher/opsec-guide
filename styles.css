@@ -69,6 +69,7 @@
 
 html {
 	scroll-behavior: smooth;
+	scrollbar-gutter: stable;
 }
 
 * {
@@ -152,7 +153,6 @@ header {
 	background: var(--accent);
 }
 
-/* Theme switch */
 .theme-switch {
 	position: relative;
 	width: 2.5rem;
@@ -477,7 +477,6 @@ kbd {
 	vertical-align: middle;
 }
 
-/* Risk matrix: show the image that matches the theme */
 .risk-matrix-dark {
 	display: none;
 }
@@ -508,6 +507,7 @@ kbd {
 }
 
 .info-modal {
+	overscroll-behavior: contain;
 	position: fixed;
 	inset: 0;
 	z-index: 9999;
@@ -774,4 +774,61 @@ kbd {
 		transition-duration: 0.01ms !important;
 		animation-duration: 0.01ms !important;
 	}
+}
+
+.page-nav {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem 1.5rem;
+	margin-top: 4rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--border);
+	font-size: 0.95rem;
+	line-height: 1.4;
+}
+.page-nav a {
+	text-decoration: none;
+}
+.page-nav a:hover {
+	text-decoration: underline;
+}
+.page-nav small {
+	display: block;
+	margin-bottom: 0.2rem;
+	color: var(--muted);
+	font-size: 0.8rem;
+}
+.page-nav .next {
+	text-align: right;
+}
+.page-nav .full {
+	grid-column: 1 / -1;
+	text-align: center;
+	color: var(--muted);
+	font-size: 0.85rem;
+}
+@media (max-width: 576px) {
+	.page-nav {
+		grid-template-columns: 1fr;
+	}
+	.page-nav .next {
+		text-align: left;
+	}
+}
+
+.copyable {
+	cursor: pointer;
+	word-break: break-all;
+	border-radius: 3px;
+	text-decoration: underline dotted;
+	text-underline-offset: 0.2em;
+}
+.copyable:hover {
+	background: var(--border);
+}
+.copyable.copied::after {
+	content: " ✓ copied";
+	color: var(--accent);
+	font-family: var(--font);
+	font-size: 0.8em;
 }
