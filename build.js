@@ -267,7 +267,11 @@ sections.forEach((s, i) => {
 });
 
 const day = modified.slice(0, 10);
-const urls = [SITE, ...sections.map((s) => `${SITE}${s.slug}/`)];
+const urls = [
+	SITE,
+	`${SITE}ceo-of-opsec/`,
+	...sections.map((s) => `${SITE}${s.slug}/`),
+];
 fs.writeFileSync(
 	"dist/sitemap.xml",
 	`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
