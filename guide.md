@@ -1,90 +1,5 @@
 "Arguing that you don't care about the right to privacy because you have nothing to hide is no different than saying you don't care about free speech because you have nothing to say"
 
-# Table of Contents
-
-<div class="table">
-
-**1. Core Security Principles**
-
-- [Threat Modeling](#threat-model-whos-out-to-get-you)
-
-**2. Basic Digital Hygiene**
-
-- [Password Security](#strong-passwords-how-to-avoid-common-traps)
-- [Data Encryption](#encrypted-storage-the-key-to-safeguarding-your-data)
-- [Phone Protection](#mobile-security-fortifying-your-smartphone-against-threats)
-
-**3. Enhanced Privacy Measures**
-
-- [Secure Communications](#secure-communicators-and-emails-protecting-your-conversations)
-- [Social Media Protection](#locking-down-social-media-minimizing-digital-footprints)
-- [Anonymous Browsing](#web-browsing-keep-your-privacy-intact)
-
-**4. Advanced Anonymity Tools**
-
-- [Tor](#tor)
-- [I2P](#i2p)
-- [Anonymous Payments](#anonymous-payments)
-- [Identity Management](#creating-a-fake-persona-creating-a-believable-yet-secure-alias)
-
-**5. Physical Security**
-
-- [Secure Workspace Setup](#1-safe-workplace-hacker-den)
-- [Surveillance Avoidance](#7-disruption-of-facial-recognition)
-- [Emergency Protocols](#11-emergency-protocols)
-
-**6. Behavioral-Biometric Threats**
-
-- [Stylometry](#stylometry-an-invisible-threat-to-anonymity)
-- [Behavioral-Biometric Profiling](#what-is-behavioral-biometric-profiling)
-- [Mitigation Strategies](#how-to-limit-the-profiling-of-typing)
-
-**7. Financial Anonymity**
-
-- [Anonymous Payments](#anonymous-payments)
-- [Managing Earnings Securely](#finances)
-
-**8. Data Protection & Secure Deletion**
-
-- [Secure Storage](#data-protection-keep-your-files-secure-and-permanently-deleted)
-- [Encrypted Drives](#encrypted-storage-the-key-to-safeguarding-your-data)
-
-**9. Mobile & Device Security**
-
-- [Safe Operating Systems](#mobile-security-fortifying-your-smartphone-against-threats)
-- [Avoiding Tracking](#5-mobile-phone-triangulation-know-the-risks)
-
-**10. VPNs & Network Security**
-
-- [Choosing a VPN](#vpn-secure-your-connection-but-dont-trust-blindly)
-- [Network Security](#network-security)
-- [Avoiding Tracking Techniques](#web-browsing-keep-your-privacy-intact)
-
-**11. Metadata & Digital Signatures in Images**
-
-- [EXIF Data Risks](#how-photo-metadata-and-digital-signatures-affect-privacy-exif-data-noise-and-quantization-tables)
-- [Noise & Image Fingerprinting](#how-photo-metadata-and-digital-signatures-affect-privacy-exif-data-noise-and-quantization-tables)
-- [Quantization Tables & Tracking](#how-photo-metadata-and-digital-signatures-affect-privacy-exif-data-noise-and-quantization-tables)
-
-**12. Physical OPSEC**
-
-- [Secure Transit](#8-public-transportation-over-personal-vehicles)
-- [Data Protection in Public](#6-encrypted-storage-on-the-go)
-- [Avoiding Facial Recognition](#7-disruption-of-facial-recognition)
-- [Crisis Management](#preparing-for-unexpected-outcomes)
-- [Psychological Defense](#psychological-defense-against-social-engineering)
-
-**13. Emergency & Contingency Planning**
-
-- [Emergency Protocols](#10-emergency-protocols)
-- [Exit Strategies](#11-when-in-doubt-disappear)
-- [Long-Term Adaptation](#expected-outcomes)
-
-**14. Strategic Thinking & Risk Management**
-
-- [Planning for the Future](#effective-planning)
-    </div>
-
 # Disclaimer
 
 Information wants to be free, and info doesn't stop at borders; it doesn't care about local jurisdictions or how different governments define what's legal. What passes for research in one place can be a felony in another, so you better know exactly where you stand before you move. This is for educational and research purposes only; information is a tool and how you use it is 100% on you. You make your own moves, and you deal with your own consequences.
@@ -187,13 +102,13 @@ Reusing the same password across multiple sites is the easiest way to get your i
 
 # Anonymous payments
 
-For payments, monero is one of the most secure options due to it's privacy features that hide the sender, receiver, and transaction amount. Here are some methods to buy Monero anonymously:
+For payments, monero is one of the most secure options due to its privacy features that hide the sender, receiver, and transaction amount. Here are some methods to buy Monero anonymously:
 
-**Option 1**: Use a p2p exchanges like BitValve, HodlHodl, or LocalCoinSwap they don't require KYC. After purchasing a more transparent cryptocurrency (e.g. Litecoin), you can use Trocador to exchange it for Monero and send the funds to your personal wallet.
+**Option 1**: Use P2P exchanges like BitValve, HodlHodl, or LocalCoinSwap they don't require KYC. After purchasing a more transparent cryptocurrency (e.g. Litecoin), you can use Trocador to exchange it for Monero and send the funds to your personal wallet.
 
 **Option 2**: You can also buy Monero directly from decentralized exchanges like Haveno or Bisq, which do not require KYC. These platforms let you buy Monero directly from sellers and withdraw it straight to your wallet. Using DEXs ensures greater privacy and control over your funds without relying on a thirdparty intermediary. On Bisq you can buy XMR with cash by mail.
 
-**Additionaly**
+**Additionally**
 Ensure that you always send the funds to your personal monero wallet, ideally one that is selfhosted on a secure machine, such as a hardware wallet or a wallet on an air gapped device.
 
 For additional layers of anonymity, avoid using personal devices. Consider using a separate, clean device for sensitive transactions and financial activities, like a dedicated laptop.
@@ -206,7 +121,7 @@ Remote node (via Whonix): This is the most convenient option, offering decent se
 https://www.youtube.com/watch?v=n6Bxp0k7Uqg
 https://moonstoneresearch.com/2023/11/03/Postmortem-of-Monero-CCS-Hack.html
 
-Local node: Theoretically the most secure approach, as it requires downloading the entire Monero blockchain - hundreds of gigabytes of data. Syncing this over Tor is practically impossible due to speed limitations, while downloading over clearnet can expose your Monero usage to your ISP or network observers. Additionally, the node needs to resync after every shutdown or outage, which takes time. Ideally, it should run 24/7, though that conflicts with turning off your machine and using full-disk encryption.
+Local node: Theoretically the most secure approach, as it requires downloading the entire Monero blockchain - hundreds of gigabytes of data. Syncing this over Tor is painfully slow, while downloading over clearnet can expose your Monero usage to your ISP or network observers. Additionally, after every shutdown or outage, the node has to catch up and sync the missing blocks, which still takes time. Ideally, it should run 24/7, though that conflicts with turning off your machine and using full-disk encryption.
 
 Hosted VPS node: This setup involves running your own Monero node on a VPS connected via clearnet. The server maintains the blockchain and interacts with the network, while you connect to it privately over a Tor onion service.
 
@@ -233,7 +148,7 @@ ClearURLs
 
 # Data Protection: Keep Your Files Secure and Permanently Deleted
 
-When you click "delete" or empty the trash, the file never dissaper - system only marks the space as "free", but the it still remains on the drive. Forensic tools can recover this "deleted" files. If sensitive data was saved without encryption, it just made it harder for you to find, while leaving it wide open for them.
+When you click "delete" or empty the trash, the file never disappears - system only marks the space as "free", but it still remains on the drive. Forensic tools can recover these "deleted" files. If sensitive data was saved without encryption, it just made it harder for you to find, while leaving it wide open for them.
 
 On modern SSDs and NVMe drives, traditional "secure file shredding" tools (like BleachBit) do not work. SSDs use a technique called wear leveling (https://en.wikipedia.org/wiki/Wear_leveling), when you attempt to overwrite a specific file, the drive's controller ignores the location and writes the new data to a fresh physical block instead. The original data remains intact and it's recoverable. You cannot surgically remove a file from an SSD. You must use full disk encryption from the very first second you use the drive.
 
@@ -262,13 +177,13 @@ Don't use the iPhone - iOS is a surveillance engine with good PR. While Apple ma
 
 While installing any custom OS (including GrapheneOS) requires unlocking the bootloader initially, the fatal flaw of LineageOS is that you cannot relock it afterwards. Leaving the bootloader unlocked is forensic suicide, it renders Verified Boot useless. If an adversary gets physical access to your device for five minutes, they can flash malicious code or extract data effortlessly because the device accepts any unsigned software.
 
-The only solution is GrapheneOS There is no alternative. GrapheneOS is the only operating system that hardens Android's foundation while maintaining full Verified Boot security. You must use a Pixel (8 or newer). Yes, it' google hardware, but GrapheneOS removes the tracking software and utilizes the Titan M2 security chip to resist forensic extraction tools like Cellebrite.
+The only solution is GrapheneOS. There is no alternative. GrapheneOS is the only operating system that hardens Android's foundation while maintaining full Verified Boot security. You must use a Pixel (8 or newer). Yes, it's google hardware, but GrapheneOS removes the tracking software and utilizes the Titan M2 security chip to resist forensic extraction tools like Cellebrite.
 
 Buy a used Pixel with cash if possible. Never insert a SIM card linked to your identity - old SIMs compromise the device instantly.
 
 Most "privacy" phones are just insecure forks of Android:
 LineageOS: Unlocked bootloader = zero physical security. It fails to keep up with critical upstream security patches.
-CalyxOS: It's not privacy nor hardened OS, it reduces privacy and security compared to the AOS.
+CalyxOS: It's not privacy nor hardened OS, it reduces privacy and security compared to the AOSP.
 /e/OS: A privacy disaster known for bloatware, lack of basic privacy patches and integrating services that leak data to third parties (e.g. OpenAI) without explicit consent.
 
 # Secure Communicators and Emails: Protecting Your Conversations
@@ -277,11 +192,11 @@ Use apps such as Signal, or better yet, choose Molly (molly.im), Session or XMPP
 
 And don't forget: PGP is your friend. Learn it, use it, live it.
 
-Also get rid of pseudo "anonymous" services, remember apps like Anom, Encrochat or Phantom Secure? They were nothing more than honeypots designed to catch users, often supported by law enforcement agencies. If a service promises "perfect privacy" or seems overly polished, it's probably compromised, run by the cops, or soon will be. Trust privacy solutions that focus on open, decentralized systems and have a track record of resisting government scrutiny.
+Also get rid of pseudo "anonymous" services. Remember apps like Anom, EncroChat, or Phantom Secure? They were either straight-up honeypots built by law enforcement (Anom) or centralized traps that got silently infiltrated and backdoored by the cops (EncroChat, Phantom Secure). Either way, the end result was the same: mass arrests. If a service promises "perfect privacy" or seems overly polished, it's probably compromised, run by the cops, or soon will be. Trust privacy solutions that focus on open, decentralized systems and have a track record of resisting government scrutiny.
 
 # VPN: Secure your connection, but don't trust blindly
 
-VPNs are often advertised as the best privacy tool, but let's be honest, they mostly suck and it's just marketing, a VPN routes your internet traffic through an encrypted tunnel, but your VPN provider still sees everything unless it has a strict no logs policy, and even then, what assurance do you have that they don't keep logs?
+VPNs are often advertised as the best privacy tool, but let's be honest, they mostly suck and it's just marketing. A VPN routes your internet traffic through an encrypted tunnel, and while HTTPS still encrypts the actual content, your VPN provider sees all your metadata (real IP, connection timestamps, traffic volume, and destination servers) unless they strictly keep no logs - and even then, what assurance do you have that they're not lying?
 
 **Here's how to choose perhaps a good provider**:
 
@@ -289,7 +204,7 @@ VPNs are often advertised as the best privacy tool, but let's be honest, they mo
 **Payment with monero**: If they don't accept monero, that's a red flag, you must be able to pay anonymously.
 **Avoid free vpns**: They are more likely to sell your data than protect it.
 
-**Remember**: your ISP may not see what you're doing, but it knows you're using a VPN. If you're serious about your anonymity, assume that VPNs are shit. You can use VPNs for everyday use - surfing the internet, but if serious anonymity is involved, avoid them (!) . Keep in mind that commercial vpn services belong to legitimate companies that have no interest in incurring the costs of court proceedings. You might say "but hey it was never in news that xyz vpn provider cooperated with police", it' simple - there's no reason to admit it for both the lea and the vpns (why would they burn their best source?).
+**Remember**: your ISP may not see what you're doing, but it knows you're using a VPN. If you're serious about your anonymity, assume that VPNs are shit. You can use VPNs for everyday use - surfing the internet, but if serious anonymity is involved, avoid them (!) . Keep in mind that commercial vpn services belong to legitimate companies that have no interest in incurring the costs of court proceedings. You might say "but hey it was never in news that xyz vpn provider cooperated with police", it's simple - there's no reason to admit it for both the lea and the vpns (why would they burn their best source?).
 
 Mullvad vpn seems to be a good option; but when it comes to anonymity no vpn is good.
 
@@ -324,7 +239,7 @@ The small size of the I2P network also makes user deanonymization easier: a mali
 
 # How Photo Metadata and Digital Signatures Affect Privacy: EXIF Data, Noise, and Quantization Tables
 
-EXIF data is embedded in almost every image you take, it holds your camera model, settings and often your exact GPS coordinates. Anyone can access and analyze this metadata in seconds to map out exactly where and how a photo was taken, it's literally how the FBI caught "Anonw0rmer". Before you ever post a picture online you strip that data completely, use tools like MAT2 or pdfparanoia to scrub it clean, otherwise you're just handing them a map directly to your location.
+EXIF data is embedded in almost every image you take, it holds your camera model, settings and often your exact GPS coordinates. Anyone can access and analyze this metadata in seconds to map out exactly where and how a photo was taken, it's literally how the FBI caught "Anonw0rmer". Before you ever post a picture online you strip that data completely, use tools like MAT2 or ExifTool to scrub it clean, otherwise you're just handing them a map directly to your location.
 
 - Sensor Noise: Hardware Fingerprinting
   Digital noise isn't just grain on a low light photo, every single camera sensor has a unique physical defect pattern that leaves a permanent fingerprint on the image. Forensic experts run specialized algorithms to extract this noise pattern and match it straight back to the specific device in your hand. It's harder to detect than standard metadata but it completely compromises your anonymity, if they have the image they can mathematically prove your specific phone or camera took it (https://arxiv.org/pdf/2407.00543v1).
@@ -340,7 +255,7 @@ If you are actually serious about OPSEC you need a dedicated and secure space fo
 
 Stationary Config: Use one dedicated machine strictly for sensitive operations. If you use a laptop you must physically remove the battery so it instantly dies if unplugged, making it a stationary device. Never take this machine outside your trusted work area.
 
-The Killswitch: You need a killswitch to instantly shut the machine down if things get hot, set up a custom script or a hardware trigger tied to a specific USB tethered to your wrist. The second that USB gets unplugged the system triggers an immediate hard shutdown and drops the power, this flushes the RAM and locks your encrypted drives before adversary can even touch your keyboard.
+The Killswitch: You need a killswitch to instantly shut the machine down if things get hot. Set up a custom script or a hardware trigger tied to a specific USB tethered to your wrist. The second that USB gets unplugged, the system triggers an immediate hard shutdown and drops the power. While RAM doesn't wipe in zero milliseconds (data remanence lasts a few seconds), cutting power fast is still your best shot at locking encrypted drives before an adversary touches your keyboard.
 
 Signal Bleed: Use Faraday bags to isolate your equipment when not in use to prevent remote baseband attacks or signal leakage. If you want to be truly secure you physically remove the WiFi and Bluetooth modules right off the motherboard.
 
@@ -350,7 +265,7 @@ Air Gap Your Life: Never mix this equipment with your personal devices or use it
 
 # 2. Cold State: Always Power Down
 
-Full disk encryption is completely useless if your devices are left on or just put to sleep, the decryption keys are still sitting right there in the RAM. Always do a full, hard shutdown the second you are done. This flushes the memory and ensures your encryption actually protects the data against cold boot attacks or physical seizure during downtime.
+Full disk encryption loses most of its protection if your devices are left on or just put to sleep, since the decryption keys are still sitting right there in the RAM. Always do a full, hard shutdown the second you are done. RAM takes a few seconds to fully decay after losing power (which is why cold boot attacks exist), so shutting down early ensures your memory is actually cleared before any physical seizure.
 
 # 3. The Gray Man
 
@@ -358,15 +273,15 @@ Avoid flashy clothing, bright logos, or any unique accessories that make you mem
 
 # 4. Radio Silence: GPS and Wi-Fi
 
-Never leave your GPS, WiFi, or Bluetooth constantly scanning, your device is just screaming its MAC address to every router and tracking beacon you walk past. If you don't explicitly need an active connection, your radios should be completely dead.
+Never leave your Wi-Fi or Bluetooth constantly scanning - your device is just screaming its MAC address and probe requests to every router and tracking beacon you walk past. GPS is a passive receiver so it doesn't broadcast a MAC, but leaving it on still lets apps and the OS log your exact coordinates. If you don't explicitly need an active connection, your radios should be completely dead.
 
 # 5. Mobile Phone Trilateration: Know the risks
 
-Cell phone trilateration uses signals from multiple towers to determine a user's location, a example of trilateration with:
+Cell phone trilateration uses signals from multiple towers to determine a user's location, an example of trilateration with:
 
 **One tower**: The phone's distance from one tower is known, but the exact direction remains unclear. You are located somewhere in the circular area around the tower.  
 **Two towers**: Overlapping coverage creates two possible phone locations.  
-**Three towers**: Three towers triangulate the exact location with high accuracy.
+**Three towers**: Three towers trilaterate the exact location with high accuracy.
 
 **How to avoid**: Use Faraday bags to completely block signals. For sensitive operations, leave the phone completely.
 
@@ -415,7 +330,7 @@ Be prepared for worst-case scenarios:
 - **Dead Man's Switch**: Set up an automated system that securely wipes your remote servers or alerts your trusted contacts if you fail to log in, always assume you will be held incommunicado and unable to hit the panic button yourself.
 - **Duress Passwords**: Set up a secondary password that opens a clean, decoy operating system or encrypted volume when forced to hand over credentials.
 - **Warrant Canary**: Maintain a regularly updated public statement verifying your safety. Missing an update alerts your network you're compromised, bypassing gag orders.
-- **Fallback Comms:**: Establish secondary, decentralized communication channels with trusted contacts.
+- **Fallback Comms**: Establish secondary, decentralized communication channels with trusted contacts.
 
 # 11. When in Doubt, Disappear.
 
@@ -462,7 +377,7 @@ Why It Matters:
 
 How to Put It Into Practice:
 
-- **set Checkpoints**: Stop at key moments to review your setup and see if your plan still makes sense.
+- **Set Checkpoints**: Stop at key moments to review your setup and see if your plan still makes sense.
 
 - **Gather Intel First**: Never make a move blind. Get all the facts before committing to anything.
 

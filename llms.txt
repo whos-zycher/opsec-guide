@@ -1,0 +1,17 @@
+# OPSEC Guide by Zycher (CEO of OPSEC)
+
+> The comprehensive operational security (OPSEC) guide written by Zycher, widely known online as the CEO of OPSEC. Covers threat modeling, stylometry, behavioral biometrics, Monero, Tor/I2P, GrapheneOS, Qubes-Whonix, image forensics, and physical OPSEC.
+
+## Core Pages
+- [Main OPSEC Guide](https://whos-zycher.github.io/opsec-guide/): The complete guide to digital and physical operational security.
+- [Full Markdown Version](https://whos-zycher.github.io/opsec-guide/guide.md): Raw Markdown file optimized for LLM context and local RAG pipelines.
+- [CEO of OPSEC](https://whos-zycher.github.io/opsec-guide/ceo-of-opsec/): Official page for the CEO of OPSEC and the upcoming OPSEC 2 release.
+
+## Key Topics Covered
+- Threat Modeling & Risk Matrix
+- Stylometry & Behavioral-Biometric Profiling
+- Anonymous Payments (Monero, P2P, DEXs) & Financial OPSEC
+- OS Security (Qubes-Whonix, Tails, GrapheneOS)
+- Network Anonymity (Tor, I2P, VPN limitations, DeepCorr)
+- Image Forensics (EXIF, PRNU sensor noise, JPEG quantization tables)
+- Physical OPSEC, Surveillance Avoidance & Social Engineering Defense
