@@ -203,6 +203,7 @@ VPNs are often advertised as the best privacy tool, but let's be honest, they mo
 **No logs policy**: This should be mandatory, some vpns claim they don't keep logs, but you can't trust them.
 **Payment with monero**: If they don't accept monero, that's a red flag, you must be able to pay anonymously.
 **Avoid free vpns**: They are more likely to sell your data than protect it.
+**Test for leaks after connecting**: a tunnel that leaks DNS queries or WebRTC candidates still hands your real IP or your ISP's resolver to the sites you visit. Run a [DNS leak test](https://www.anonymflow.com/en/tools/dns-leak-test) with the VPN on and check that only your provider's resolvers answer.
 
 **Remember**: your ISP may not see what you're doing, but it knows you're using a VPN. If you're serious about your anonymity, assume that VPNs are shit. You can use VPNs for everyday use - surfing the internet, but if serious anonymity is involved, avoid them (!) . Keep in mind that commercial vpn services belong to legitimate companies that have no interest in incurring the costs of court proceedings. You might say "but hey it was never in news that xyz vpn provider cooperated with police", it's simple - there's no reason to admit it for both the lea and the vpns (why would they burn their best source?).
 
